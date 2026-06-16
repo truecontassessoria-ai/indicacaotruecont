@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indique e Ganhe | Truecont Assessoria</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            main: '#947361',      // Marrom Principal
+                            dark: '#1C140F',      // Preto Café
+                            medium: '#705B4D',    // Marrom Médio
+                            light: '#E3DAD9',     // Cinza Claro
+                            rose: '#A28475',      // Bege Rosado
+                            deep: '#4D3425'       // Marrom Escuro
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(28, 20, 15, 0.08)',
+                        'glow': '0 0 20px rgba(148, 115, 97, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: #1C140F;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered animation delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* FAQ Accordion Transitions */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, opacity 0.4s ease-in-out, padding 0.4s ease-in-out;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 0.5rem;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Custom SVG floating animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Hide scrollbar for a cleaner look on timeline */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-main selection:text-white">
+
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-brand-light/50" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Abstract Logo Shape -->
+                <div class="w-8 h-8 rounded-lg bg-brand-main flex items-center justify-center text-white">
+                    <i class="ph ph-trend-up text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-brand-dark tracking-tight">Truecont</span>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-brand-medium">
+                <a href="#como-funciona" class="hover:text-brand-main transition-colors">Como Funciona</a>
+                <a href="#regras" class="hover:text-brand-main transition-colors">Regras</a>
+                <a href="#faq" class="hover:text-brand-main transition-colors">Dúvidas</a>
+            </div>
+            <a href="https://wa.me/5511991877957" target="_blank" class="px-5 py-2.5 rounded-full bg-brand-dark text-white text-sm font-medium hover:bg-brand-deep transition-colors flex items-center gap-2 shadow-sm">
+                <span>Indicar Agora</span>
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+        <!-- Background subtle element -->
+        <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-brand-light/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 opacity-50 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="max-w-2xl animate-on-scroll">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-light/50 border border-brand-rose/20 text-brand-main text-xs font-semibold tracking-wide uppercase mb-6">
+                    <i class="ph-fill ph-star text-brand-main"></i>
+                    Programa de Indicação
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-bold text-brand-dark leading-[1.1] tracking-tight mb-6">
+                    Indique e Ganhe com a <span class="text-brand-main relative inline-block">
+                        Truecont
+                        <svg class="absolute w-full h-3 -bottom-1 left-0 text-brand-rose/40" viewBox="0 0 100 10" preserveAspectRatio="none">
+                            <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4" fill="none"/>
+                        </svg>
+                    </span>
+                </h1>
+                <p class="text-lg text-brand-medium mb-10 leading-relaxed">
+                    Indique empresas para a Truecont e receba <strong class="text-brand-dark font-semibold">R$ 50 de crédito na sua mensalidade</strong> para cada indicação validada. Uma parceria onde todo mundo sai ganhando.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#como-funciona" class="px-8 py-4 rounded-full bg-brand-main text-white text-base font-semibold hover:bg-brand-medium transition-all shadow-[0_4px_14px_0_rgba(148,115,97,0.39)] hover:shadow-[0_6px_20px_rgba(148,115,97,0.23)] flex items-center justify-center gap-2">
+                        Quero Indicar
+                        <i class="ph ph-arrow-down"></i>
+                    </a>
+                    <a href="https://wa.me/5511991877957" target="_blank" class="px-8 py-4 rounded-full bg-white border border-brand-light text-brand-dark text-base font-semibold hover:bg-brand-light/20 transition-all flex items-center justify-center gap-2">
+                        <i class="ph ph-whatsapp text-xl text-green-600"></i>
+                        Tirar Dúvidas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Modern Illustration SVG -->
+            <div class="relative w-full h-[400px] lg:h-[500px] animate-on-scroll delay-200">
+                <div class="absolute inset-0 flex items-center justify-center animate-float">
+                    <svg viewBox="0 0 500 500" class="w-full h-full max-w-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Connecting Lines -->
+                        <path d="M250 250 L120 150 M250 250 L380 150 M250 250 L120 350 M250 250 L380 350" stroke="#E3DAD9" stroke-width="3" stroke-dasharray="8 8"/>
+                        
+                        <!-- Central Hub (Truecont) -->
+                        <circle cx="250" cy="250" r="45" fill="#1C140F" />
+                        <circle cx="250" cy="250" r="55" stroke="#947361" stroke-width="2" opacity="0.3"/>
+                        <path d="M235 250 L245 260 L265 240" stroke="#E3DAD9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Nodes (Companies) -->
+                        <!-- Top Left -->
+                        <circle cx="120" cy="150" r="30" fill="#947361" />
+                        <rect x="110" y="140" width="20" height="20" rx="4" stroke="#ffffff" stroke-width="2" fill="none"/>
+                        <!-- Top Right -->
+                        <circle cx="380" cy="150" r="30" fill="#705B4D" />
+                        <path d="M370 155 A10 10 0 1 1 390 155" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <!-- Bottom Left -->
+                        <circle cx="120" cy="350" r="30" fill="#A28475" />
+                        <circle cx="120" cy="350" r="10" stroke="#ffffff" stroke-width="2" fill="none"/>
+                        <!-- Bottom Right (Reward) -->
+                        <circle cx="380" cy="350" r="40" fill="#E3DAD9" />
+                        <text x="380" y="355" font-family="Inter" font-weight="bold" font-size="20" fill="#1C140F" text-anchor="middle">R$50</text>
+                        
+                        <!-- Floating particles -->
+                        <circle cx="180" cy="100" r="4" fill="#A28475" />
+                        <circle cx="420" cy="250" r="6" fill="#947361" opacity="0.5" />
+                        <circle cx="250" cy="120" r="5" fill="#705B4D" />
+                        <circle cx="180" cy="400" r="4" fill="#4D3425" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="py-24 bg-[#FAFAFA]">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4 tracking-tight">Como funciona o programa</h2>
+                <p class="text-brand-medium text-lg">Um processo simples, rápido e transparente em 4 etapas.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Connecting Line for Desktop -->
+                <div class="hidden lg:block absolute top-12 left-24 right-24 h-0.5 bg-gradient-to-r from-brand-light via-brand-main to-brand-light z-0"></div>
+
+                <!-- Step 1 -->
+                <div class="relative z-10 flex flex-col items-center text-center animate-on-scroll delay-100">
+                    <div class="w-24 h-24 rounded-2xl bg-white shadow-soft flex items-center justify-center mb-6 border border-brand-light/50 transition-transform hover:-translate-y-2">
+                        <i class="ph ph-chat-circle-text text-4xl text-brand-main"></i>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold flex items-center justify-center absolute top-20 -right-4 lg:hidden border-4 border-[#FAFAFA]">1</div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold hidden lg:flex items-center justify-center absolute -top-4 border-4 border-[#FAFAFA] z-20">1</div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Você indica</h3>
+                    <p class="text-sm text-brand-medium leading-relaxed">
+                        Envie pelo WhatsApp o nome da empresa, contato e segmento (opcional).
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative z-10 flex flex-col items-center text-center animate-on-scroll delay-200">
+                    <div class="w-24 h-24 rounded-2xl bg-white shadow-soft flex items-center justify-center mb-6 border border-brand-light/50 transition-transform hover:-translate-y-2">
+                        <i class="ph ph-phone-call text-4xl text-brand-main"></i>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold flex items-center justify-center absolute top-20 -right-4 lg:hidden border-4 border-[#FAFAFA]">2</div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold hidden lg:flex items-center justify-center absolute -top-4 border-4 border-[#FAFAFA] z-20">2</div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Nós contatamos</h3>
+                    <p class="text-sm text-brand-medium leading-relaxed">
+                        A equipe Truecont entra em contato com o indicado em até 48 horas.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative z-10 flex flex-col items-center text-center animate-on-scroll delay-300">
+                    <div class="w-24 h-24 rounded-2xl bg-white shadow-soft flex items-center justify-center mb-6 border border-brand-light/50 transition-transform hover:-translate-y-2">
+                        <i class="ph ph-handshake text-4xl text-brand-main"></i>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold flex items-center justify-center absolute top-20 -right-4 lg:hidden border-4 border-[#FAFAFA]">3</div>
+                    <div class="w-8 h-8 rounded-full bg-brand-dark text-white font-bold hidden lg:flex items-center justify-center absolute -top-4 border-4 border-[#FAFAFA] z-20">3</div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Vira cliente</h3>
+                    <p class="text-sm text-brand-medium leading-relaxed">
+                        Aguardamos a assinatura do contrato e 30 dias de permanência ativa.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative z-10 flex flex-col items-center text-center animate-on-scroll delay-400">
+                    <div class="w-24 h-24 rounded-2xl bg-white shadow-soft flex items-center justify-center mb-6 border border-brand-main transition-transform hover:-translate-y-2 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-brand-main/5"></div>
+                        <i class="ph ph-gift text-4xl text-brand-main"></i>
+                    </div>
+                    <div class="w-8 h-8 rounded-full bg-brand-main text-white font-bold hidden lg:flex items-center justify-center absolute -top-4 border-4 border-[#FAFAFA] z-20">4</div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-3">Você ganha</h3>
+                    <p class="text-sm text-brand-medium leading-relaxed">
+                        Receba <strong class="text-brand-main font-semibold">R$ 50,00 de crédito</strong> na sua próxima mensalidade.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="regras" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <!-- Quem Pode Indicar -->
+                <div class="bg-[#FAFAFA] rounded-3xl p-8 md:p-10 border border-brand-light/60 shadow-sm relative overflow-hidden animate-on-scroll">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-main"></div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-main">
+                            <i class="ph ph-user-check text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-dark">Quem pode indicar?</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-main text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Cliente Truecont há pelo menos <strong>3 meses</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-main text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Estar sem pendências financeiras.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-main text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Participação totalmente voluntária.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-main text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Empresa formalizada (MEI, PJ, LTDA, SLU etc.).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quem Pode ser Indicado -->
+                <div class="bg-[#FAFAFA] rounded-3xl p-8 md:p-10 border border-brand-light/60 shadow-sm relative overflow-hidden animate-on-scroll delay-100">
+                    <div class="absolute top-0 left-0 w-2 h-full bg-brand-rose"></div>
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-rose">
+                            <i class="ph ph-buildings text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-brand-dark">Quem pode ser indicado?</h3>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-rose text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Empresas que ainda não possuem contador.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-rose text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Empresas em processo de troca de contador.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-rose text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Profissionais liberais atuando como PJ.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="ph-fill ph-check-circle text-brand-rose text-xl mt-0.5 shrink-0"></i>
+                            <span class="text-brand-medium">Empresários buscando planejamento tributário.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quem não pode participar -->
+            <div class="animate-on-scroll delay-200">
+                <h4 class="text-xl font-bold text-brand-dark mb-6 text-center lg:text-left">Atenção: Não são aceitas</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-warning-circle text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Indicação de si mesmo</span>
+                    </div>
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-users text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Parentes de 1º grau</span>
+                    </div>
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-tree-structure text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Mesmo grupo econômico</span>
+                    </div>
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-clock-counter-clockwise text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Ex-clientes (< 12 meses)</span>
+                    </div>
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-file-x text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Situações fiscais incompatíveis</span>
+                    </div>
+                    <div class="bg-white border border-brand-light rounded-xl p-4 flex flex-col items-center text-center gap-2 hover:border-red-200 transition-colors">
+                        <i class="ph ph-shield-warning text-red-400 text-2xl"></i>
+                        <span class="text-xs font-medium text-brand-medium">Tentativas de fraude</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-dark text-white relative overflow-hidden">
+        <!-- Abstract dark background elements -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-main/20 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-brand-rose/20 rounded-full blur-[80px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="animate-on-scroll">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Sua confiança <span class="text-brand-main">vale benefícios.</span></h2>
+                <p class="text-xl text-brand-light/80 mb-8 font-light">
+                    Cada indicação validada gera <strong class="text-white">R$ 50,00 de crédito</strong> aplicados diretamente em sua próxima mensalidade.
+                </p>
+
+                <ul class="space-y-5">
+                    <li class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-main/20 flex items-center justify-center shrink-0">
+                            <i class="ph ph-infinity text-brand-main text-xl"></i>
+                        </div>
+                        <span class="text-brand-light text-base"><strong>Não há limite</strong> de indicações. Indique quanto quiser.</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-main/20 flex items-center justify-center shrink-0">
+                            <i class="ph ph-wallet text-brand-main text-xl"></i>
+                        </div>
+                        <span class="text-brand-light text-base">O valor é exclusivamente em <strong>crédito na fatura</strong> (não é pago em dinheiro).</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-main/20 flex items-center justify-center shrink-0">
+                            <i class="ph ph-plus-circle text-brand-main text-xl"></i>
+                        </div>
+                        <span class="text-brand-light text-base">Cada indicação validada gera um <strong>novo crédito cumulativo</strong>.</span>
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-brand-main/20 flex items-center justify-center shrink-0">
+                            <i class="ph ph-info text-brand-main text-xl"></i>
+                        </div>
+                        <span class="text-brand-light text-base">O indicado recebe excelência em serviço, mas não recebe desconto na entrada.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Dynamic Counter Illustration -->
+            <div class="bg-gradient-to-br from-[#2A1F17] to-brand-dark p-1 rounded-3xl border border-brand-main/30 shadow-glow animate-on-scroll delay-200">
+                <div class="bg-[#1C140F] rounded-[22px] p-8 md:p-12 h-full flex flex-col justify-center items-center text-center">
+                    <div class="text-sm font-medium text-brand-rose tracking-widest uppercase mb-4">Exemplo de Ganhos</div>
+                    
+                    <div class="flex items-center justify-center gap-4 mb-6">
+                        <div class="flex flex-col items-center">
+                            <span class="text-5xl font-bold text-white">6</span>
+                            <span class="text-xs text-brand-light/60 mt-1 uppercase tracking-wide">Indicações</span>
+                        </div>
+                        <div class="text-3xl text-brand-main/50 font-light">×</div>
+                        <div class="flex flex-col items-center">
+                            <span class="text-5xl font-bold text-white">50</span>
+                            <span class="text-xs text-brand-light/60 mt-1 uppercase tracking-wide">Reais</span>
+                        </div>
+                    </div>
+                    
+                    <div class="w-full h-px bg-gradient-to-r from-transparent via-brand-main/50 to-transparent my-6"></div>
+                    
+                    <div class="flex flex-col items-center">
+                        <span class="text-sm text-brand-light/80 mb-2">Seu desconto na mensalidade:</span>
+                        <div class="text-6xl md:text-7xl font-bold text-brand-main tracking-tighter">
+                            <span class="text-3xl align-top mr-1">R$</span>300
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#FAFAFA] relative">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4 tracking-tight">Transparência em todo o processo</h2>
+                <p class="text-brand-medium text-lg">Você acompanha cada passo da sua indicação com clareza e segurança.</p>
+            </div>
+
+            <!-- Horizontal Timeline for Desktop, Vertical for Mobile -->
+            <div class="relative max-w-5xl mx-auto mb-24 animate-on-scroll delay-100 overflow-x-auto no-scrollbar pb-8">
+                <div class="flex flex-col md:flex-row justify-between relative min-w-[600px]">
+                    <!-- Line -->
+                    <div class="absolute top-0 bottom-0 left-4 md:left-0 md:right-0 md:top-6 md:h-0.5 md:w-full bg-brand-light z-0"></div>
+                    
+                    <!-- Timeline Items -->
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 mb-8 md:mb-0 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[11px] md:static w-4 h-4 rounded-full bg-brand-main shadow-[0_0_0_4px_#FAFAFA] md:shadow-none"></div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-semibold text-brand-dark text-sm">Indicação</h4>
+                            <span class="text-xs text-brand-medium">Recebida</span>
+                        </div>
+                    </div>
+                    
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 mb-8 md:mb-0 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[11px] md:static w-4 h-4 rounded-full bg-brand-main shadow-[0_0_0_4px_#FAFAFA] md:shadow-none"></div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-semibold text-brand-dark text-sm">Confirmação</h4>
+                            <span class="text-xs text-brand-medium">Enviada a você</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 mb-8 md:mb-0 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[11px] md:static w-4 h-4 rounded-full bg-brand-main shadow-[0_0_0_4px_#FAFAFA] md:shadow-none"></div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-semibold text-brand-dark text-sm">Contato</h4>
+                            <span class="text-xs text-brand-medium">Com o indicado</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 mb-8 md:mb-0 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[11px] md:static w-4 h-4 rounded-full bg-brand-main shadow-[0_0_0_4px_#FAFAFA] md:shadow-none"></div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-semibold text-brand-dark text-sm">Assinatura</h4>
+                            <span class="text-xs text-brand-medium">Do contrato</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 mb-8 md:mb-0 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[11px] md:static w-4 h-4 rounded-full bg-brand-rose shadow-[0_0_0_4px_#FAFAFA] md:shadow-none"></div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-semibold text-brand-dark text-sm">Carência</h4>
+                            <span class="text-xs text-brand-medium">30 dias ativo</span>
+                        </div>
+                    </div>
+
+                    <div class="relative z-10 flex md:flex-col items-start md:items-center gap-4 md:gap-3 w-full pl-12 md:pl-0">
+                        <div class="absolute left-[7px] md:static w-6 h-6 rounded-full bg-brand-main flex items-center justify-center text-white shadow-[0_0_0_4px_#FAFAFA] md:shadow-none">
+                            <i class="ph-fill ph-check text-xs"></i>
+                        </div>
+                        <div class="text-left md:text-center">
+                            <h4 class="font-bold text-brand-main text-sm">Crédito</h4>
+                            <span class="text-xs font-semibold text-brand-dark">Liberado!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compliance Badge -->
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl p-8 border border-brand-light shadow-sm flex flex-col md:flex-row items-center gap-8 animate-on-scroll delay-200">
+                <div class="w-20 h-20 shrink-0 rounded-full bg-brand-light/40 flex items-center justify-center">
+                    <i class="ph ph-shield-check text-4xl text-brand-main"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">Conformidade e Segurança</h3>
+                    <p class="text-brand-medium text-sm mb-4 leading-relaxed">
+                        O Programa Indique e Ganhe foi estruturado em estrita conformidade com a regulamentação do <strong>Conselho Federal de Contabilidade (CFC)</strong>, garantindo:
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-brand-light text-xs font-medium text-brand-dark"><i class="ph-fill ph-check-circle text-brand-main"></i> Transparência</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-brand-light text-xs font-medium text-brand-dark"><i class="ph-fill ph-check-circle text-brand-main"></i> Ética profissional</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-brand-light text-xs font-medium text-brand-dark"><i class="ph-fill ph-check-circle text-brand-main"></i> Tratamento igualitário</span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAFAFA] border border-brand-light text-xs font-medium text-brand-dark"><i class="ph-fill ph-check-circle text-brand-main"></i> Proteção LGPD</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4 tracking-tight">Dúvidas Frequentes</h2>
+                <p class="text-brand-medium text-lg">Tudo o que você precisa saber sobre o programa.</p>
+            </div>
+
+            <div class="space-y-4 animate-on-scroll delay-100">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item border border-brand-light rounded-2xl bg-[#FAFAFA] overflow-hidden">
+                    <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-brand-dark">Quem pode participar?</span>
+                        <i class="ph ph-caret-down text-brand-medium faq-icon text-xl"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-white border-t border-brand-light/50">
+                        <p class="text-brand-medium text-sm pb-4">
+                            Qualquer cliente ativo da Truecont Assessoria há pelo menos 3 meses, que esteja com suas obrigações financeiras em dia e cuja empresa esteja formalizada.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item border border-brand-light rounded-2xl bg-[#FAFAFA] overflow-hidden">
+                    <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-brand-dark">Como faço uma indicação?</span>
+                        <i class="ph ph-caret-down text-brand-medium faq-icon text-xl"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-white border-t border-brand-light/50">
+                        <p class="text-brand-medium text-sm pb-4">
+                            Basta clicar no botão "Indicar Agora" que você será direcionado para o nosso WhatsApp. Lá, informe o nome da empresa, a pessoa de contato e, se possível, o segmento de atuação.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item border border-brand-light rounded-2xl bg-[#FAFAFA] overflow-hidden">
+                    <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-brand-dark">Quando recebo a recompensa?</span>
+                        <i class="ph ph-caret-down text-brand-medium faq-icon text-xl"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-white border-t border-brand-light/50">
+                        <p class="text-brand-medium text-sm pb-4">
+                            O crédito é liberado após a empresa indicada assinar o contrato com a Truecont e completar 30 dias de permanência ativa na nossa base.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item border border-brand-light rounded-2xl bg-[#FAFAFA] overflow-hidden">
+                    <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-brand-dark">Existe limite de indicações?</span>
+                        <i class="ph ph-caret-down text-brand-medium faq-icon text-xl"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-white border-t border-brand-light/50">
+                        <p class="text-brand-medium text-sm pb-4">
+                            Não! Você pode indicar quantas empresas quiser. Cada indicação validada gera um novo crédito de R$ 50,00 na sua mensalidade.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item border border-brand-light rounded-2xl bg-[#FAFAFA] overflow-hidden">
+                    <button class="faq-button w-full px-6 py-5 text-left flex justify-between items-center focus:outline-none">
+                        <span class="font-semibold text-brand-dark">O crédito pode ser sacado em dinheiro?</span>
+                        <i class="ph ph-caret-down text-brand-medium faq-icon text-xl"></i>
+                    </button>
+                    <div class="faq-answer px-6 bg-white border-t border-brand-light/50">
+                        <p class="text-brand-medium text-sm pb-4">
+                            Não. O valor de R$ 50,00 é concedido exclusivamente como crédito e desconto direto na sua fatura/mensalidade de serviços contábeis com a Truecont.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-main relative overflow-hidden">
+        <!-- Abstract patterns -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M0 40L40 0H20L0 20M40 40V20L20 40" fill="none" stroke="#FFFFFF" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid-pattern)"/>
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10 animate-on-scroll">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">Conhece alguém que precisa de uma contabilidade de confiança?</h2>
+            <p class="text-brand-light text-lg md:text-xl mb-10 font-light">
+                Indique para a Truecont e seja recompensado pela sua confiança em nosso trabalho.
+            </p>
+            
+            <a href="https://wa.me/5511991877957?text=Olá!%20Gostaria%20de%20fazer%20uma%20indicação%20para%20o%20Programa%20Indique%20e%20Ganhe%20da%20Truecont." target="_blank" class="inline-flex items-center justify-center gap-3 px-8 py-5 rounded-full bg-brand-dark text-white text-lg font-bold hover:bg-[#0f0a08] transition-all transform hover:scale-105 shadow-[0_10px_30px_rgba(28,20,15,0.4)]">
+                <i class="ph ph-chat-circle-dots text-2xl"></i>
+                Fazer uma indicação agora
+            </a>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-brand-light py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <div class="flex items-center gap-2 text-white mb-2">
+                    <div class="w-6 h-6 rounded bg-brand-main flex items-center justify-center">
+                        <i class="ph ph-trend-up text-sm"></i>
+                    </div>
+                    <span class="font-bold tracking-tight">TRUECONT ASSESSORIA</span>
+                </div>
+                <span class="text-sm text-brand-light/60">Programa Indique e Ganhe</span>
+            </div>
+
+            <div class="flex flex-col items-center md:items-end gap-1 text-xs text-brand-light/50">
+                <p>Vigência: A partir de 22/06/2026</p>
+                <p>Revisão: Trimestral</p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-8 pt-8 border-t border-white/5 flex justify-center text-xs text-brand-light/40">
+            &copy; 2026 Truecont Assessoria. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5511991877957" target="_blank" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-green-600 hover:scale-110 transition-all z-50 group">
+        <i class="ph ph-whatsapp text-3xl"></i>
+        <!-- Tooltip -->
+        <div class="absolute right-full mr-4 bg-white text-brand-dark text-sm font-medium px-3 py-1.5 rounded-lg shadow-soft opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+            Fale conosco
+        </div>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Animations (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Animate only once
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.animate-on-scroll').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Navbar Blur & Border Effect on Scroll
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('shadow-sm');
+                    navbar.classList.replace('border-transparent', 'border-brand-light/50');
+                } else {
+                    navbar.classList.remove('shadow-sm');
+                    navbar.classList.replace('border-brand-light/50', 'border-transparent');
+                }
+            });
+
+            // FAQ Accordion Logic
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-button');
+                button.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all others
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+
+                    // Toggle current
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
